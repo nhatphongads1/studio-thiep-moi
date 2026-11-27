@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Thiệp Mời</title>
+<meta name="description" content="Tạo thiệp mời cá nhân hoá có ảnh và tên khách mời, tải PNG/PDF trong vài giây.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-theme="vang">
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Studio Thiệp Mời</div>
+      <div class="brand-sub">Thiệp mời mang tên & ảnh của từng khách mời</div>
+    </div>
+  </div>
+  <div class="seg theme-seg" id="themeSeg" role="radiogroup" aria-label="Màu thiệp">
+    <button type="button" role="radio" data-v="vang" aria-checked="true"><span class="dot dot-vang"></span>Đen – Vàng</button>
+    <button type="button" role="radio" data-v="xanh" aria-checked="false"><span class="dot dot-xanh"></span>Xanh – Trắng</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+    <!-- KHÁCH MỜI -->
+    <section class="block">
+      <h2>Tạo thiệp mời</h2>
+      <p class="lead">Nhập tên, tải ảnh khách mời, chỉnh khung rồi tải thiệp về.</p>
+
+      <label class="field"><span><b>1</b> Tên khách mời</span>
+        <input type="text" id="tenKhach" maxlength="40" placeholder="vd: Nguyễn Văn An">
+      </label>
+
+      <div class="field"><span><b>2</b> Ảnh khách mời</span>
+        <label class="upload" id="dropKhach">
+          <input type="file" id="fileKhach" accept="image/*" hidden>
+          <span id="upKhachText">⬆ Bấm hoặc kéo ảnh vào đây</span>
+        </label>
+        <button type="button" class="link-btn" id="btnMau">Dùng thử ảnh mẫu</button>
+      </div>
+
+      <div class="field"><span><b>3</b> Chỉnh khung ảnh</span>
+        <div class="slider"><label for="zoom">Phóng to</label><input type="range" id="zoom" min="100" max="300" value="100"><output id="zoomOut">100%</output></div>
+        <div class="slider"><label for="posY">Lên / xuống</label><input type="range" id="posY" min="0" max="100" value="25"></div>
+        <div class="slider"><label for="posX">Trái / phải</label><input type="range" id="posX" min="0" max="100" value="50"></div>
+      </div>
+
+      <button type="button" class="btn-main" id="btnPng">⬇ Tải thiệp PNG</button>
+      <button type="button" class="btn-sub" id="btnPdf">⬇ Tải thiệp PDF</button>
+      <p class="note">Ảnh xử lý ngay trên máy, không tải lên mạng.</p>
+    </section>
+
+    <!-- SỰ KIỆN -->
+    <details class="block" id="suKien">
+      <summary>Thông tin sự kiện <em>(chủ thiệp điền 1 lần, app tự nhớ)</em></summary>
+      <label class="field"><span>Dòng mở đầu</span><input type="text" data-k="moDau" maxlength="40"></label>
+      <label class="field"><span>Dòng nối dưới tên khách</span><input type="text" data-k="noi" maxlength="40"></label>
+      <label class="field"><span>Tên sự kiện</span><input type="text" data-k="tenSK" maxlength="40"></label>
+      <label class="field"><span>Dòng phụ</span><input type="text" data-k="phu" maxlength="60"></label>
+      <label class="field"><span>Mô tả ngắn</span><textarea data-k="moTa" rows="2" maxlength="140"></textarea></label>
+      <div class="row2">
+        <label class="field"><span>Giờ</span><input type="text" data-k="gio" maxlength="30"></label>
+        <label class="field"><span>Ngày</span><input type="text" data-k="ngay" maxlength="40"></label>
+      </div>
+      <label class="field"><span>Địa điểm</span><input type="text" data-k="diaDiem" maxlength="80"></label>
+
+      <div class="field"><span>Diễn giả (tối đa 4, để trống tên để ẩn)</span>
+        <div id="dsDienGia"></div>
+      </div>
+
+      <label class="field"><span>Tiêu đề phần lợi ích</span><input type="text" data-k="tieuDeLoiIch" maxlength="40"></label>
+      <label class="field"><span>Lợi ích (mỗi dòng 1 ý, tối đa 6)</span><textarea data-k="loiIch" rows="6"></textarea></label>
+      <label class="field"><span>Link mã QR (đăng ký, Zalo, nhóm…)</span><input type="text" data-k="qr" maxlength="300"></label>
+      <label class="field"><span>Chữ dưới mã QR</span><input type="text" data-k="qrChu" maxlength="40"></label>
+      <label class="field"><span>Câu kết cuối thiệp</span><input type="text" data-k="ket" maxlength="50"></label>
+
+      <div class="file-row">
+        <button type="button" class="link-btn" id="btnLuuMau">Lưu mẫu sự kiện (.json)</button>
+        <label class="link-btn">Mở mẫu đã lưu<input type="file" id="fileMau" accept=".json,application/json" hidden></label>
+        <button type="button" class="link-btn" id="btnMacDinh">Về nội dung mẫu</button>
+      </div>
+    </details>
+  </aside>
+
+  <section class="stage">
+    <div class="card-wrap"><canvas id="thiep" width="1200" height="1800" aria-label="Xem trước thiệp mời"></canvas></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="thiep.js?v=3"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

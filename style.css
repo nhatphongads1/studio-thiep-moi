@@ -1,0 +1,88 @@
+:root{
+  --bg:#0E0F13; --panel:#16181F; --panel-2:#1D2029; --line:#2A2E3A;
+  --text:#F2F3F7; --muted:#9AA1B2;
+  --acc:#E9B949; --acc-2:#B8862B; --acc-ink:#1A1206;
+}
+body[data-theme="xanh"]{ --acc:#4C8DFF; --acc-2:#1E5BD8; --acc-ink:#FFFFFF; }
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0}
+body{background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI",system-ui,Roboto,Arial,sans-serif; -webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit; color:inherit}
+
+.topbar{
+  position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 24px; background:rgba(14,15,19,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.logo{width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center; color:var(--acc-ink);
+  background:linear-gradient(135deg,var(--acc),var(--acc-2)); box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}
+.brand-name{font-weight:800; font-size:17px}
+.brand-sub{font-size:12.5px; color:var(--muted)}
+
+.seg{display:flex; gap:4px; background:var(--panel-2); padding:4px; border-radius:12px; border:1px solid var(--line)}
+.seg button{border:0; background:transparent; color:var(--muted); padding:7px 12px; border-radius:9px; cursor:pointer; font-weight:600; font-size:13px; display:flex; align-items:center; gap:6px; white-space:nowrap}
+.seg button[aria-checked=true]{background:var(--panel); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.dot{width:12px; height:12px; border-radius:50%}
+.dot-vang{background:linear-gradient(135deg,#111 50%,#E9B949 50%)}
+.dot-xanh{background:linear-gradient(135deg,#1E5BD8 50%,#fff 50%)}
+
+.layout{display:grid; grid-template-columns:380px 1fr; gap:24px; max-width:1400px; margin:0 auto; padding:24px}
+.panel{display:flex; flex-direction:column; gap:16px; align-self:start; position:sticky; top:88px; max-height:calc(100vh - 112px); overflow:auto; padding-right:4px}
+.block{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px}
+.block h2{margin:0; font-size:20px; color:var(--acc)}
+.lead{margin:4px 0 14px; color:var(--muted); font-size:13.5px}
+details.block summary{cursor:pointer; font-weight:700; list-style:none}
+details.block summary::before{content:"▸ "; color:var(--acc)}
+details.block[open] summary::before{content:"▾ "}
+details.block summary em{font-style:normal; font-weight:400; color:var(--muted); font-size:12.5px}
+details.block[open] summary{margin-bottom:12px}
+
+.field{display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:13px; color:var(--muted)}
+.field > span b{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; background:color-mix(in srgb,var(--acc) 18%,transparent); color:var(--acc); font-size:12px; margin-right:6px}
+input[type=text],textarea{width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; outline:none; resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--acc); box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+.upload{display:flex; align-items:center; justify-content:center; min-height:54px; padding:10px; border:1.5px dashed var(--line); border-radius:12px; background:var(--panel-2); cursor:pointer; color:var(--text); font-weight:600; text-align:center; transition:.15s}
+.upload:hover,.upload.over{border-color:var(--acc); color:var(--acc)}
+.link-btn{background:none; border:0; padding:4px 0; color:var(--acc); cursor:pointer; font-size:13px; font-weight:600; text-align:left}
+.link-btn:hover{text-decoration:underline}
+
+.slider{display:grid; grid-template-columns:92px 1fr 44px; align-items:center; gap:8px; font-size:12.5px}
+.slider input{accent-color:var(--acc); width:100%}
+.slider output{text-align:right; color:var(--text)}
+
+.btn-main,.btn-sub{width:100%; border-radius:12px; padding:13px; font-weight:800; cursor:pointer; font-size:15px; margin-top:6px}
+.btn-main{border:0; color:var(--acc-ink); background:linear-gradient(135deg,var(--acc),var(--acc-2)); box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn-main:hover{filter:brightness(1.07)}
+.btn-sub{background:transparent; border:1px solid var(--line); color:var(--text)}
+.btn-sub:hover{border-color:var(--acc); color:var(--acc)}
+.btn-main:disabled,.btn-sub:disabled{opacity:.6; cursor:wait}
+.note{font-size:12px; color:var(--muted); margin:10px 0 0; text-align:center}
+
+.dg{display:grid; grid-template-columns:48px 1fr; gap:8px; align-items:center; margin-bottom:8px}
+.dg-anh{width:48px; height:60px; border-radius:8px; border:1px dashed var(--line); background:var(--panel-2) center/cover no-repeat; cursor:pointer; display:grid; place-items:center; color:var(--muted); font-size:18px}
+.dg-anh.co{border-style:solid; color:transparent}
+.dg-o{display:flex; flex-direction:column; gap:4px}
+.dg-o input{padding:6px 9px; font-size:13px}
+.file-row{display:flex; flex-wrap:wrap; gap:4px 16px}
+
+.stage{min-width:0; display:flex; justify-content:center}
+.card-wrap{width:100%; max-width:640px}
+.card-wrap canvas{display:block; width:100%; height:auto; border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.55)}
+
+.toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#fff; color:#111; padding:12px 18px; border-radius:12px; font-size:14px; box-shadow:0 10px 30px rgba(0,0,0,.4); transition:.25s; max-width:calc(100% - 32px); text-align:center}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr; padding:16px; gap:16px}
+  .panel{position:static; max-height:none; overflow:visible; padding:0; order:2}
+  .stage{order:1}
+  .topbar{padding:10px 16px; flex-wrap:wrap}
+  .brand-sub{display:none}
+}
+@media (max-width:420px){
+  .seg button{padding:7px 9px; font-size:12px}
+  .slider{grid-template-columns:80px 1fr 40px}
+}
