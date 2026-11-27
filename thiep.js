@@ -157,7 +157,7 @@
       if (qr.isDark(r, c)) ctx.fillRect(Math.floor(x + pad + c * o), Math.floor(y + pad + r * o), Math.ceil(o), Math.ceil(o));
   }
 
-  /** d: dữ liệu sự kiện + khách; anh: {khach, dienGia[]}; khung: {zoom,x,y} */
+  /** d: dữ liệu sự kiện, d.chinh = diễn giả chính, d.khach[] = khách mời; anh: {chinh, khach[]}; khung: {zoom,x,y} cho ảnh chính */
   function veThiep(canvas, d, tenTheme, anh, khung) {
     const t = THEME[tenTheme] || THEME.vang;
     canvas.width = W; canvas.height = H;
@@ -185,16 +185,17 @@
       spacing(ctx, 0); gachHaiBen(ctx, y - 9, r, t.khung);
     }
 
-    // ---- ảnh khách mời (tâm điểm 1) ----
-    const cx = W / 2, cy = 345, R = 168;
+    // ---- ảnh diễn giả chính (tâm điểm 1) ----
+    const chinh = d.chinh || {};
+    const cx = W / 2, cy = 338, R = 160;
     const sang = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.9);
     sang.addColorStop(0, t.phatSang); sang.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = sang; ctx.fillRect(cx - R * 2, cy - R * 2, R * 4, R * 4);
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-    if (anh.khach) phuAnh(ctx, anh.khach, cx - R, cy - R, R * 2, R * 2, khung.zoom, khung.x, khung.y);
+    if (anh.chinh) phuAnh(ctx, anh.chinh, cx - R, cy - R, R * 2, R * 2, khung.zoom, khung.x, khung.y);
     else {
       ctx.fillStyle = t.khungMo; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-      ctx.fillStyle = t.mo; ctx.font = font(600, 24, F_TEN); ctx.textAlign = "center"; ctx.fillText("Ảnh khách mời", cx, cy + 8);
+      ctx.fillStyle = t.mo; ctx.font = font(600, 24, F_TEN); ctx.textAlign = "center"; ctx.fillText("Ảnh diễn giả chính", cx, cy + 8);
     }
     ctx.restore();
     ctx.save(); ctx.shadowColor = t.kim.quang; ctx.shadowBlur = 34;
@@ -203,18 +204,18 @@
     ctx.lineWidth = 1.5; ctx.strokeStyle = t.kim.sang; ctx.globalAlpha = 0.6;
     ctx.beginPath(); ctx.arc(cx, cy, R + 13, -Math.PI * 0.85, -Math.PI * 0.15); ctx.stroke(); ctx.globalAlpha = 1;
 
-    // ---- tên khách (tâm điểm 2) ----
-    y = 615;
-    const ten = (d.tenKhach || "Tên khách mời").toUpperCase();
-    const sTen = vuaChu(ctx, ten, W - 2 * LE - 40, 104, 52, 900, F_TEN, 1);
+    // ---- tên diễn giả chính (tâm điểm 2) + vai trò ----
+    y = 598;
+    const ten = (chinh.ten || "Tên diễn giả").toUpperCase();
+    const sTen = vuaChu(ctx, ten, W - 2 * LE - 40, 100, 52, 900, F_TEN, 1);
     ctx.font = font(900, sTen, F_TEN); spacing(ctx, 1);
     chuKimLoai(ctx, ten, y, sTen, t);
     spacing(ctx, 0);
 
-    // ---- dòng nối + tên sự kiện (tâm điểm 3) ----
-    y += 62;
-    if (d.noi) { ctx.font = font(600, 24, F_TEN); spacing(ctx, 6); chuGiua(ctx, d.noi.toUpperCase(), y, t.mo); spacing(ctx, 0); }
-    y += 96;
+    // ---- vai trò + tên sự kiện (tâm điểm 3) ----
+    y += 56;
+    if (chinh.vaiTro) { ctx.font = font(600, 24, F_TEN); spacing(ctx, 6); chuGiua(ctx, chinh.vaiTro.toUpperCase(), y, t.mo); spacing(ctx, 0); }
+    y += 92;
     if (d.tenSK) {
       const sk = d.tenSK.toUpperCase();
       const s = vuaChu(ctx, sk, W - 2 * LE, 118, 60, 700, F_SK, 2);
@@ -231,16 +232,23 @@
       xuongDong(ctx, d.moTa, W - 2 * LE - 120, 2).forEach((l) => { y += 34; chuGiua(ctx, l, y, t.mo); });
     }
 
-    // ---- diễn giả ----
-    const dg = (d.dienGia || []).filter((x) => x && x.ten);
-    if (dg.length) {
-      y += 34;
-      const gap = 20, n = dg.length, cw = Math.min(250, (W - 2 * LE - gap * (n - 1)) / n), ch = 318;
+    // ---- khách mời (hàng dưới) ----
+    const dsK = (d.khach || []).map((p, i) => ({ ...p, i })).filter((x) => x && x.ten);
+    if (dsK.length) {
+      y += 30;
+      if (d.tieuDeKhach) {
+        y += 26; ctx.font = font(800, 22, F_TEN); spacing(ctx, 6);
+        const k = d.tieuDeKhach.toUpperCase(), r = ctx.measureText(k).width;
+        chuGiua(ctx, k, y, t.nhan[1]); spacing(ctx, 0); gachHaiBen(ctx, y - 8, r, t.khung);
+        y += 20;
+      }
+      const dg = dsK;
+      const gap = 20, n = dg.length, cw = Math.min(250, (W - 2 * LE - gap * (n - 1)) / n), ch = 296;
       let x = (W - (cw * n + gap * (n - 1))) / 2;
       dg.forEach((p, i) => {
         ctx.save(); bo(ctx, x, y, cw, ch, 18); ctx.clip();
         ctx.fillStyle = nhanDoc(ctx, y, y + ch, t.the); ctx.fillRect(x, y, cw, ch);
-        const img = anh.dienGia[i];
+        const img = (anh.khach || [])[p.i];
         if (img) {
           phuAnh(ctx, img, x, y, cw, ch, 1, 0.5, 0.2);
           // phủ tông màu chung cho cả hàng diễn giả (đồng bộ như ảnh studio)

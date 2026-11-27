@@ -86,3 +86,53 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc); box-shadow:0 0 0 
   .seg button{padding:7px 9px; font-size:12px}
   .slider{grid-template-columns:80px 1fr 40px}
 }
+
+/* ===== v4: 3 bước + nút Tạo ===== */
+.block h2{display:flex; align-items:center; gap:8px; font-size:16px; margin:0 0 12px; color:var(--text)}
+.block h2 small{font-weight:400; font-size:12px; color:var(--muted)}
+.so{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px; flex:none;
+  background:linear-gradient(135deg,var(--acc),var(--acc-2)); color:var(--acc-ink); font-size:13px; font-weight:800}
+details.block summary{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+details.block summary::before{content:none}
+.nguoi{display:grid; grid-template-columns:72px 1fr; gap:12px; align-items:center; margin-bottom:10px}
+.nguoi-o{display:flex; flex-direction:column; gap:6px}
+.nguoi-o input{padding:8px 10px; font-size:14px}
+.anh-o{width:72px; height:88px; border-radius:12px; border:1.5px dashed var(--line); background:var(--panel-2) center/cover no-repeat;
+  display:grid; place-items:center; cursor:pointer; color:var(--muted); font-size:12px; font-weight:700; transition:.15s}
+.anh-o:hover{border-color:var(--acc); color:var(--acc)}
+.anh-o.co{border:2px solid var(--acc); color:transparent}
+.anh-o.co span{visibility:hidden}
+.anh-tron{width:72px; height:72px; border-radius:50%}
+.khach-dong{position:relative; padding:10px; border:1px solid var(--line); border-radius:12px; background:var(--panel-2); margin-bottom:10px}
+.khach-dong .nguoi{margin:0}
+.khach-dong input[type=text]{background:var(--panel)}
+.xoa{position:absolute; top:6px; right:8px; border:0; background:none; color:var(--muted); cursor:pointer; font-size:16px}
+.xoa:hover{color:#ff6b6b}
+.btn-them{width:100%; padding:10px; border-radius:12px; border:1.5px dashed var(--acc); background:transparent; color:var(--acc); font-weight:700; cursor:pointer}
+.btn-them:disabled{opacity:.4; cursor:not-allowed}
+details.mini summary{font-size:12.5px; color:var(--acc); cursor:pointer; margin-bottom:8px}
+.btn-tao{width:100%; border:0; border-radius:14px; padding:16px; font-size:17px; font-weight:900; letter-spacing:.5px; cursor:pointer; color:var(--acc-ink);
+  background:linear-gradient(135deg,var(--acc),var(--acc-2)); box-shadow:0 10px 28px color-mix(in srgb,var(--acc) 40%,transparent); transition:.15s}
+.btn-tao:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.link-btn.center{display:block; width:100%; text-align:center; margin-top:-6px}
+.stage{flex-direction:column; align-items:center}
+.cho{width:100%; max-width:560px; text-align:center; padding:28px 20px; border:1px dashed var(--line); border-radius:18px; color:var(--muted)}
+.cho h3{color:var(--text); margin:18px 0 8px}
+.cho ol{display:inline-block; text-align:left; margin:0; padding-left:20px}
+.cho li{margin:4px 0}
+.cho b{color:var(--acc)}
+.cho-the{width:200px; aspect-ratio:2/3; margin:0 auto; border-radius:14px; border:2px solid color-mix(in srgb,var(--acc) 60%,transparent);
+  background:radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),#0b0b0d; display:flex; flex-direction:column; align-items:center; gap:8px; padding:18px 14px}
+body[data-theme="xanh"] .cho-the{background:radial-gradient(circle at 50% 20%,#dbe7ff,#fff 70%)}
+.c-tron{width:62px; height:62px; border-radius:50%; border:3px solid var(--acc); opacity:.8}
+.c-ten{width:110px; height:12px; border-radius:6px; background:var(--acc)}
+.c-sk{width:140px; height:16px; border-radius:6px; background:var(--acc); opacity:.7}
+.c-hang{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; width:100%; margin-top:6px}
+.c-hang i{aspect-ratio:3/4; border-radius:5px; border:1px solid var(--acc); background:color-mix(in srgb,var(--acc) 25%,transparent)}
+.c-dong{width:100%; height:7px; border-radius:4px; background:color-mix(in srgb,var(--acc) 40%,transparent)}
+.c-dong.ngan{width:60%}
+.ket-qua{width:100%; display:flex; flex-direction:column; align-items:center; gap:12px}
+.tai{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:640px}
+.tai .btn-main,.tai .btn-sub{margin:0}
+.ket-qua .note{max-width:640px}
+@media (max-width:900px){ .panel{order:1} .stage{order:2} }
