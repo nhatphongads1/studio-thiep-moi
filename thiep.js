@@ -255,7 +255,7 @@
         ctx.fillStyle = nhanDoc(ctx, y, y + ch, t.the); ctx.fillRect(x, y, cw, ch);
         const img = (anh.khach || [])[p.i];
         if (img) {
-          phuAnh(ctx, img, x, y, cw, ch, 1, 0.5, 0.2);
+          const k = p.khung || {}; phuAnh(ctx, img, x, y, cw, ch, k.zoom || 1, k.x ?? 0.5, k.y ?? 0.2);
           // phủ tông màu chung cho cả hàng diễn giả (đồng bộ như ảnh studio)
           ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = t.tongAnh; ctx.fillRect(x, y, cw, ch);
           ctx.globalCompositeOperation = "source-over";

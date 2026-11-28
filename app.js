@@ -23,7 +23,7 @@
 
   const st = {
     d: { ...MAC_DINH, chinh: { ten: "", vaiTro: "Diễn giả chính", anh: "" }, khach: [] },
-    theme: "vang", anh: { chinh: null, khach: [] }, khung: { zoom: 1, x: 0.5, y: 0.25 }, daTao: false,
+    theme: "vang", anh: { chinh: null, khach: [] }, daTao: false,
   };
 
   // ---------- nhớ trên máy (try/catch: chế độ ẩn danh vẫn chạy) ----------
@@ -42,7 +42,7 @@
   function ve() {
     if (!st.daTao) return;
     cancelAnimationFrame(hen);
-    hen = requestAnimationFrame(() => Thiep.veThiep($("#thiep"), st.d, st.theme, st.anh, st.khung));
+    hen = requestAnimationFrame(() => Thiep.veThiep($("#thiep"), st.d, st.theme, st.anh, kh(st.d.chinh, 0.25)));
   }
   function doi() { luu(); ve(); }
 
@@ -62,7 +62,39 @@
   function tuUrl(src) {
     return new Promise((ok) => { if (!src) return ok(null); const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
   }
-  function hienAnh(o, src) { o.style.backgroundImage = src ? `url(${src})` : ""; o.classList.toggle("co", !!src); }
+  function hienAnh(o, src) { o.style.backgroundImage = src ? `url(${src})` : ""; o.classList.toggle("co", !!src); if (!src) { o.style.backgroundSize = ""; o.style.backgroundPosition = ""; } }
+
+  // ---------- khung ảnh (phóng to, lên/xuống, trái/phải) — ô ảnh nhỏ bên trái xem trước y như trên thiệp ----------
+  function kh(nguoi, yMacDinh) {
+    if (!nguoi.khung) nguoi.khung = { zoom: 1, x: 0.5, y: yMacDinh };
+    return nguoi.khung;
+  }
+  function xemKhung(o, img, k) {
+    if (!img) return;
+    const w = o.clientWidth || 72, h = o.clientHeight || 72;
+    const sc = Math.max(w / img.naturalWidth, h / img.naturalHeight) * k.zoom;
+    const bw = img.naturalWidth * sc, bh = img.naturalHeight * sc;
+    o.style.backgroundSize = `${bw}px ${bh}px`;
+    o.style.backgroundPosition = `${(w - bw) * k.x}px ${(h - bh) * k.y}px`;
+  }
+  // Gắn 3 thanh trượt vào một người; doi() lưu + vẽ lại thiệp
+  function ganKhung(goc, nguoi, yMacDinh, o, layAnh) {
+    const k = kh(nguoi, yMacDinh);
+    const [z, yy, xx] = goc.querySelectorAll("input[type=range]"), out = goc.querySelector("output");
+    const capNhat = () => { if (out) out.textContent = Math.round(k.zoom * 100) + "%"; xemKhung(o, layAnh(), k); };
+    z.value = Math.round(k.zoom * 100); yy.value = Math.round(k.y * 100); xx.value = Math.round(k.x * 100);
+    z.oninput = () => { k.zoom = z.value / 100; capNhat(); doi(); };
+    yy.oninput = () => { k.y = yy.value / 100; capNhat(); doi(); };
+    xx.oninput = () => { k.x = xx.value / 100; capNhat(); doi(); };
+    const dl = goc.querySelector(".dat-lai");
+    if (dl) dl.onclick = () => { Object.assign(k, { zoom: 1, x: 0.5, y: yMacDinh }); ganKhung(goc, nguoi, yMacDinh, o, layAnh); doi(); };
+    capNhat();
+  }
+  const THANH_KHUNG = `<div class="slider"><label>Phóng to</label><input type="range" min="100" max="300" step="1"><output>100%</output></div>
+    <div class="slider"><label>Lên / xuống</label><input type="range" min="0" max="100" step="1"></div>
+    <div class="slider"><label>Trái / phải</label><input type="range" min="0" max="100" step="1"></div>
+    <button type="button" class="link-btn dat-lai">Đặt lại khung</button>
+    <p class="goi-y">Ô ảnh nhỏ bên trái hiện đúng phần sẽ lên thiệp. Phóng to rồi kéo để chọn khuôn mặt.</p>`;
 
   // ---------- BƯỚC 1: diễn giả chính ----------
   const oChinh = $("#oChinh");
@@ -70,15 +102,15 @@
     try {
       const img = await docAnh(e.target.files[0]);
       st.d.chinh.anh = thuNho(img, 800); st.anh.chinh = await tuUrl(st.d.chinh.anh);
-      hienAnh(oChinh, st.d.chinh.anh); doi();
+      st.d.chinh.khung = { zoom: 1, x: 0.5, y: 0.25 }; hienAnh(oChinh, st.d.chinh.anh); ganKhungChinh(); doi();
+      $("#khungChinh").open = true;
     } catch (err) {}
     e.target.value = "";
   };
   $("#tenChinh").oninput = (e) => { st.d.chinh.ten = e.target.value; doi(); };
   $("#vaiChinh").oninput = (e) => { st.d.chinh.vaiTro = e.target.value; doi(); };
-  $("#zoom").oninput = (e) => { st.khung.zoom = e.target.value / 100; $("#zoomOut").textContent = e.target.value + "%"; ve(); };
-  $("#posY").oninput = (e) => { st.khung.y = e.target.value / 100; ve(); };
-  $("#posX").oninput = (e) => { st.khung.x = e.target.value / 100; ve(); };
+  $("#khungChinh").insertAdjacentHTML("beforeend", THANH_KHUNG);
+  function ganKhungChinh() { ganKhung($("#khungChinh"), st.d.chinh, 0.25, oChinh, () => st.anh.chinh); }
 
   // ---------- BƯỚC 2: khách mời ----------
   function dungKhach() {
@@ -89,15 +121,19 @@
         <div class="nguoi">
           <label class="anh-o" title="Bấm để chọn ảnh khách mời"><input type="file" accept="image/*" hidden><span>+ Ảnh</span></label>
           <div class="nguoi-o"><input type="text" maxlength="30" placeholder="Tên khách mời ${i + 1}"><input type="text" maxlength="40" placeholder="Vai trò / chức danh"></div>
-        </div>`;
+        </div>
+        <details class="mini khung-khach"${p.anh ? "" : " hidden"}><summary>Chỉnh khung ảnh</summary>${THANH_KHUNG}</details>`;
       const o = r.querySelector(".anh-o"), [oTen, oVai] = r.querySelectorAll(".nguoi-o input");
+      const kk = r.querySelector(".khung-khach");
       hienAnh(o, p.anh); oTen.value = p.ten || ""; oVai.value = p.vaiTro || "";
+      ganKhung(kk, p, 0.2, o, () => st.anh.khach[i]);
       oTen.oninput = () => { p.ten = oTen.value; doi(); };
       oVai.oninput = () => { p.vaiTro = oVai.value; doi(); };
       r.querySelector("input[type=file]").onchange = async (e) => {
         try {
           const img = await docAnh(e.target.files[0]);
-          p.anh = thuNho(img, 500); st.anh.khach[i] = await tuUrl(p.anh); hienAnh(o, p.anh); doi();
+          p.anh = thuNho(img, 500); p.khung = { zoom: 1, x: 0.5, y: 0.2 }; st.anh.khach[i] = await tuUrl(p.anh); hienAnh(o, p.anh);
+          kk.hidden = false; kk.open = true; ganKhung(kk, p, 0.2, o, () => st.anh.khach[i]); doi();
         } catch (err) {}
         e.target.value = "";
       };
@@ -118,7 +154,7 @@
   function doVaoO() {
     document.querySelectorAll("[data-k]").forEach((el) => { el.value = st.d[el.dataset.k] || ""; });
     $("#tenChinh").value = st.d.chinh.ten || ""; $("#vaiChinh").value = st.d.chinh.vaiTro || "";
-    hienAnh(oChinh, st.d.chinh.anh); dungKhach();
+    hienAnh(oChinh, st.d.chinh.anh); ganKhungChinh(); dungKhach();
   }
   async function napLaiAnh() {
     st.anh.chinh = await tuUrl(st.d.chinh.anh);

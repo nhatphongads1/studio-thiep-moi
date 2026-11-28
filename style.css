@@ -136,3 +136,10 @@ body[data-theme="xanh"] .cho-the{background:radial-gradient(circle at 50% 20%,#d
 .tai .btn-main,.tai .btn-sub{margin:0}
 .ket-qua .note{max-width:640px}
 @media (max-width:900px){ .panel{order:1} .stage{order:2} }
+
+/* ===== v7: chỉnh khung ảnh cho cả diễn giả và khách mời ===== */
+details.mini{margin-top:4px}
+details.mini .slider{margin-bottom:6px}
+.khung-khach{margin-top:8px}
+.goi-y{font-size:12px; color:var(--muted); margin:4px 0 0}
+.dat-lai{font-size:12.5px}
