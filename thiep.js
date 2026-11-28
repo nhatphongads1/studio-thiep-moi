@@ -84,11 +84,12 @@
     ctx.restore();
     ctx.lineJoin = "round"; ctx.lineWidth = Math.max(3, size * 0.07); ctx.strokeStyle = k.vien;
     ctx.strokeText(text, W / 2, y + size * 0.02);
+    // vệt sáng mép trên: tô chữ màu sáng lệch lên một chút, lõi phủ lên (không dùng strokeText vì lộ nét chéo bên trong chữ)
+    ctx.save(); ctx.globalAlpha = 0.7; ctx.fillStyle = k.sang;
+    ctx.fillText(text, W / 2, y - Math.max(1.5, size * 0.018)); ctx.restore();
     const gr = ctx.createLinearGradient(0, y - size * 0.82, 0, y + size * 0.05);
     k.loi.forEach(([p, c]) => gr.addColorStop(p, c));
     ctx.fillStyle = gr; ctx.fillText(text, W / 2, y);
-    ctx.save(); ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(1, size * 0.012); ctx.strokeStyle = k.sang;
-    ctx.strokeText(text, W / 2, y - size * 0.015); ctx.restore();
   }
 
   // Biểu tượng nhỏ: đồng hồ / lịch / ghim địa điểm
@@ -207,21 +208,25 @@
     // ---- tên diễn giả chính (tâm điểm 2) + vai trò ----
     y = 598;
     const ten = (chinh.ten || "Tên diễn giả").toUpperCase();
-    const sTen = vuaChu(ctx, ten, W - 2 * LE - 40, 100, 52, 900, F_TEN, 1);
+    const sTen = vuaChu(ctx, ten, W - 2 * LE - 40, 92, 50, 900, F_TEN, 1);
     ctx.font = font(900, sTen, F_TEN); spacing(ctx, 1);
     chuKimLoai(ctx, ten, y, sTen, t);
     spacing(ctx, 0);
 
     // ---- vai trò + tên sự kiện (tâm điểm 3) ----
-    y += 56;
-    if (chinh.vaiTro) { ctx.font = font(600, 24, F_TEN); spacing(ctx, 6); chuGiua(ctx, chinh.vaiTro.toUpperCase(), y, t.mo); spacing(ctx, 0); }
-    y += 92;
+    // Khoảng cách tính theo cỡ chữ: chừa chỗ cho dấu dưới (Ậ, Ộ) và dấu trên (Ấ, Ế) để không đè nhau
+    y += Math.round(sTen * 0.2) + 40;
+    if (chinh.vaiTro) {
+      const sV = vuaChu(ctx, chinh.vaiTro.toUpperCase(), W - 2 * LE - 80, 24, 16, 600, F_TEN, 6);
+      ctx.font = font(600, sV, F_TEN); spacing(ctx, 6); chuGiua(ctx, chinh.vaiTro.toUpperCase(), y, t.mo); spacing(ctx, 0);
+    }
     if (d.tenSK) {
       const sk = d.tenSK.toUpperCase();
-      const s = vuaChu(ctx, sk, W - 2 * LE, 118, 60, 700, F_SK, 2);
+      const s = vuaChu(ctx, sk, W - 2 * LE, 100, 56, 700, F_SK, 2);
+      y += 24 + Math.round(s * 1.0);
       ctx.font = font(700, s, F_SK); spacing(ctx, 2);
       chuKimLoai(ctx, sk, y, s, t); spacing(ctx, 0);
-    }
+    } else y += 40;
     if (d.phu) {
       y += 50;
       const s = vuaChu(ctx, d.phu.toUpperCase(), W - 2 * LE, 26, 18, 700, F_TEN, 4);
@@ -235,7 +240,7 @@
     // ---- khách mời (hàng dưới) ----
     const dsK = (d.khach || []).map((p, i) => ({ ...p, i })).filter((x) => x && x.ten);
     if (dsK.length) {
-      y += 30;
+      y += 18;
       if (d.tieuDeKhach) {
         y += 26; ctx.font = font(800, 22, F_TEN); spacing(ctx, 6);
         const k = d.tieuDeKhach.toUpperCase(), r = ctx.measureText(k).width;
@@ -281,7 +286,7 @@
     if (d.gio) muc1.push(["gio", d.gio]);
     if (d.ngay) muc1.push(["ngay", d.ngay]);
     if (muc1.length) {
-      y += 60; let s = 26;
+      y += 50; let s = 26;
       for (; s > 16; s -= 2) { ctx.font = font(700, s, F_TEN); const r = muc1.reduce((a, [, c]) => a + s + 16 + ctx.measureText(c).width, 0) + 44 * (muc1.length - 1); if (r <= W - 2 * LE) break; }
       dongBieuTuong(ctx, muc1, y, s, 700, t, F_TEN);
     }
