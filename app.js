@@ -216,12 +216,12 @@
     const s = (st.d.tenSK || "thiep-moi").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     return `thiep-moi-${s || "su-kien"}.${duoi}`;
   }
-  $("#btnPng").onclick = () => $("#thiep").toBlob((b) => { taiFile(b, tenTep("png")); bao("Đã tải thiệp PNG ✓"); }, "image/png");
+  $("#btnPng").onclick = () => $("#thiep").toBlob((b) => { taiFile(b, tenTep("png")); bao("Đã tải thiệp PNG ✓"); if (window.moiVaoNhom) window.moiVaoNhom(); }, "image/png");
   $("#btnPdf").onclick = () => {
     if (!window.jspdf) { bao("Cần mạng để tạo PDF lần đầu. Anh/chị tải bản PNG nhé."); return; }
     const pdf = new window.jspdf.jsPDF({ orientation: "p", unit: "px", format: [Thiep.W, Thiep.H], hotfixes: ["px_scaling"] });
     pdf.addImage($("#thiep").toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, Thiep.W, Thiep.H);
-    pdf.save(tenTep("pdf")); bao("Đã tải thiệp PDF ✓");
+    pdf.save(tenTep("pdf")); bao("Đã tải thiệp PDF ✓"); if (window.moiVaoNhom) window.moiVaoNhom();
   };
 
   // ---------- khởi động ----------
